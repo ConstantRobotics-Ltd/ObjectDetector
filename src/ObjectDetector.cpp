@@ -219,7 +219,8 @@ void writeMask(uint8_t* data, bool hasMask, const Selection& selected)
     {
         if (selected[static_cast<size_t>(field)])
         {
-            data[maskBytePos(field)] |= maskBit(field);
+            uint8_t& maskByte = data[maskBytePos(field)];
+            maskByte = static_cast<uint8_t>(maskByte | maskBit(field));
         }
     }
 }
